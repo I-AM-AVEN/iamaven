@@ -4,143 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeae2">
-  <title>I AM AVEN — Creative styling & event design</title>
-  <meta name="description" content="I AM AVEN — event styling, draping, weddings, interior design and rental.">
+  <title>IAM AVEN — Coming soon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --paper: #eeeae2;
-      --ink: #24231f;
-      --muted: #827e75;
-      --line: rgba(36,35,31,.18);
-      --font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-weight: 300; }
-    a { color: inherit; text-decoration: none; }
-    .site-header {
-      position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
-      justify-content: space-between; gap: 32px; padding: 29px 4.2vw 24px;
-      background: rgba(238,234,226,.96); backdrop-filter: blur(12px);
+    html, body { width: 100%; min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #eeeae2;
+      color: #24231f;
+      font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      text-align: center;
     }
-    .wordmark { font-size: clamp(20px, 2vw, 27px); letter-spacing: .19em; font-weight: 300; white-space: nowrap; }
-    .desktop-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(14px, 2vw, 31px); }
-    .desktop-nav a, .mobile-nav a { font-size: 10px; letter-spacing: .13em; font-weight: 400; white-space: nowrap; transition: opacity .2s; }
-    .desktop-nav a:hover, .mobile-nav a:hover { opacity: .48; }
-    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); padding: 5px 0 5px 12px; font: inherit; font-size: 11px; letter-spacing: .15em; cursor: pointer; }
-    .mobile-nav { display: none; }
-    main { padding: 7.5vh 4.2vw 12vh; }
-    .intro { text-align: center; margin: 0 auto 7.5vh; max-width: 650px; }
-    .intro p { margin: 0; font-size: 11px; letter-spacing: .19em; line-height: 1.8; text-transform: uppercase; }
-    .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 38px); max-width: 1600px; margin: 0 auto; }
-    .tile { display: block; min-width: 0; }
-    .tile-image {
-      aspect-ratio: 4 / 5; width: 100%; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; position: relative; background: #d9d3c8;
-      transition: opacity .25s ease, transform .35s ease;
+    main { padding: 32px 20px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 58px);
+      line-height: 1.15;
+      font-weight: 300;
+      letter-spacing: .22em;
+      padding-left: .22em;
     }
-    .tile:hover .tile-image { opacity: .82; }
-    .tile-image::before, .tile-image::after { content: ""; position: absolute; pointer-events: none; }
-    .tile-image::before { inset: 9%; border: 1px solid rgba(255,255,255,.38); }
-    .tile-image::after { width: 45%; height: 65%; border: 1px solid rgba(255,255,255,.48); transform: rotate(-8deg); }
-    .tile-image span { position: relative; z-index: 1; font-size: 9px; letter-spacing: .18em; color: rgba(36,35,31,.64); text-transform: uppercase; }
-    .tile:nth-child(1) .tile-image { background: linear-gradient(145deg,#c7b9a6,#e4ddd1 48%,#b7a995); }
-    .tile:nth-child(2) .tile-image { background: linear-gradient(145deg,#b6b5a5,#ded8c9 52%,#a7a28f); }
-    .tile:nth-child(3) .tile-image { background: linear-gradient(145deg,#d9d0c3,#b6a894 55%,#e6dfd5); }
-    .tile:nth-child(4) .tile-image { background: linear-gradient(145deg,#e1d9cf,#c9b9a9 55%,#b6a18f); }
-    .tile:nth-child(5) .tile-image { background: linear-gradient(145deg,#b9b3a8,#e0d9ce 50%,#a59b8d); }
-    .tile:nth-child(6) .tile-image { background: linear-gradient(145deg,#ded8cf,#bdb3a6 52%,#e8e2d9); }
-    .tile-label { margin-top: 16px; text-align: center; font-size: 9px; letter-spacing: .12em; line-height: 1.7; font-weight: 400; text-transform: uppercase; }
-    .sections { max-width: 900px; margin: 18vh auto 0; }
-    .section { padding: 10vh 0; border-top: 1px solid var(--line); text-align: center; scroll-margin-top: 90px; }
-    .section h2 { margin: 0 0 22px; font-size: 15px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; }
-    .section p { max-width: 490px; margin: 0 auto; font-size: 12px; line-height: 1.9; color: #666158; }
-    .section .placeholder-note { margin-top: 22px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    footer { padding: 30px 4.2vw 38px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-    @media (max-width: 1050px) {
-      .desktop-nav { gap: 12px; }
-      .desktop-nav a { font-size: 8px; letter-spacing: .1em; }
-      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 42px; }
-    }
-    @media (max-width: 650px) {
-      .site-header { padding: 21px 6vw; }
-      .wordmark { font-size: 21px; }
-      .desktop-nav { display: none; }
-      .menu-toggle { display: block; }
-      .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; padding: 18px 6vw 25px; background: var(--paper); border-top: 1px solid var(--line); }
-      .mobile-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 16px; }
-      .mobile-nav a { font-size: 9px; white-space: normal; }
-      main { padding: 6vh 6vw 9vh; }
-      .intro { margin-bottom: 5vh; }
-      .intro p { font-size: 9px; }
-      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; }
-      .tile-image { aspect-ratio: 1 / 1; }
-      .tile-label { margin-top: 12px; font-size: 8px; }
-      .sections { margin-top: 12vh; }
-      .section { padding: 8vh 0; }
-      footer { padding: 25px 6vw; gap: 18px; flex-wrap: wrap; }
+    p {
+      margin: 24px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: .28em;
+      text-transform: uppercase;
     }
   </style>
 </head>
-<body id="top">
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="I AM AVEN — home">I AM AVEN</a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#about">ABOUT US</a>
-      <a href="#event">EVENT</a>
-      <a href="#draping">DRAPING / LINING</a>
-      <a href="#wedding">WEDDING</a>
-      <a href="#homestyling">HOMESTYLING / INTERIOR DESIGN</a>
-      <a href="#rental">RENTAL</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">MENU +</button>
-    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation">
-      <a href="#about">ABOUT US / CONTACT US</a>
-      <a href="#event">EVENT</a>
-      <a href="#draping">DRAPING / LINING</a>
-      <a href="#wedding">WEDDING</a>
-      <a href="#homestyling">HOMESTYLING / INTERIOR DESIGN</a>
-      <a href="#rental">RENTAL</a>
-    </nav>
-  </header>
-
+<body>
   <main>
-    <div class="intro"><p>Thoughtful spaces · Beautiful moments · Considered details</p></div>
-    <section class="gallery" aria-label="Explore I AM AVEN">
-      <a class="tile" href="#about"><div class="tile-image"><span>Image placeholder 01</span></div><div class="tile-label">ABOUT US / CONTACT US</div></a>
-      <a class="tile" href="#event"><div class="tile-image"><span>Image placeholder 02</span></div><div class="tile-label">EVENT</div></a>
-      <a class="tile" href="#draping"><div class="tile-image"><span>Image placeholder 03</span></div><div class="tile-label">DRAPING / LINING</div></a>
-      <a class="tile" href="#wedding"><div class="tile-image"><span>Image placeholder 04</span></div><div class="tile-label">WEDDING</div></a>
-      <a class="tile" href="#homestyling"><div class="tile-image"><span>Image placeholder 05</span></div><div class="tile-label">HOMESTYLING / INTERIOR DESIGN</div></a>
-      <a class="tile" href="#rental"><div class="tile-image"><span>Image placeholder 06</span></div><div class="tile-label">RENTAL</div></a>
-    </section>
-
-    <div class="sections">
-      <section class="section" id="about"><h2>About us / Contact us</h2><p>A little introduction to I AM AVEN will live here. This is a temporary text area that we can replace with your story, contact details and social links.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-      <section class="section" id="event"><h2>Event</h2><p>Event styling and creative concepts, shaped around the atmosphere and feeling you want to create.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-      <section class="section" id="draping"><h2>Draping / Lining</h2><p>Fabric, texture and thoughtful details that transform a space.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-      <section class="section" id="wedding"><h2>Wedding</h2><p>Personal styling for celebrations that feel beautifully and unmistakably yours.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-      <section class="section" id="homestyling"><h2>Homestyling / Interior design</h2><p>Considered interiors, balanced materials and spaces made to feel like home.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-      <section class="section" id="rental"><h2>Rental</h2><p>A curated selection of pieces and details available to rent for your occasion.</p><div class="placeholder-note">Website preview · Content to come</div></section>
-    </div>
+    <h1>IAM AVEN</h1>
+    <p>coming soon</p>
   </main>
-  <footer><span>I AM AVEN</span><span>Creative styling & event design</span><a href="#top">Back to top ↑</a></footer>
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const mobileMenu = document.querySelector('.mobile-nav');
-    menuButton.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.textContent = open ? 'CLOSE −' : 'MENU +';
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = 'MENU +';
-    }));
-  </script>
 </body>
 </html>
